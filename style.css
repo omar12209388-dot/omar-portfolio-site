@@ -1682,8 +1682,8 @@ details[open] .edu-toggle-icon::after {
 .carousel-container{display:flex;flex-direction:column;padding:2.5rem 2.5rem 1.75rem;position:relative;overflow:hidden}
 .carousel-container::before{content:"\201C";position:absolute;top:-0.6rem;left:1.5rem;font-family:var(--font-display);font-size:7rem;line-height:1;color:var(--electric-teal);opacity:.25;pointer-events:none}
 .carousel-track{display:grid;order:1}
-.carousel-slide{display:flex!important;flex-direction:column;justify-content:space-between;gap:1.75rem;grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease,visibility 0s linear .7s;animation:none!important}
-.carousel-slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease,transform .7s ease,visibility 0s}
+.carousel-slide{display:flex!important;flex-direction:column;justify-content:space-between;gap:1.75rem;grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s;animation:none!important}
+.carousel-slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease .25s,transform .35s ease .25s,visibility 0s}
 .carousel-container .rec-quote{margin:0;position:relative;font-size:clamp(1.25rem,2.3vw,1.7rem);line-height:1.5}
 .rec-author{display:flex;align-items:center;gap:1rem;padding-top:1.25rem;border-top:1px solid var(--border-hairline)}
 .rec-avatar{flex:0 0 52px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;letter-spacing:.04em;background:linear-gradient(145deg,#0f3d3e,#2dd4bf);color:#070B14;box-shadow:0 0 0 3px var(--bg-surface)}
