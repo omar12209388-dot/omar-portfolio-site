@@ -1,6 +1,7 @@
 /**
  * OMAR SAAD PORTFOLIO - NIGHT SKY STARFIELD BACKGROUND
- * Self-contained canvas layer: twinkling stars across the whole page
+ * Self-contained canvas layer: twinkling stars slowly floating across the
+ * whole page
  * background, with gentle cursor parallax and a soft glow/repel near
  * the pointer. Sits behind all content (z-index: -1), never receives
  * pointer events, and adds no markup requirements beyond this script.
@@ -54,6 +55,11 @@
   var PARALLAX = 7;            /* max px of pointer parallax at depth 1 */
   var SCROLL_DRIFT = 0.028;    /* px of vertical drift per px scrolled */
   var LIGHT_THEME_ALPHA = 0.16;/* star brightness ceiling in light theme */
+  var DRIFT_MIN = 1.0;         /* px/s autonomous float speed at depth 1 */
+  var DRIFT_MAX = 3.0;         /* clearly noticeable but calm */
+  var WOBBLE_AMP = 3;          /* px sinusoidal sway on top of the drift */
+  var WOBBLE_MIN = 0.35;       /* rad/s wobble speed range */
+  var WOBBLE_MAX = 0.9;
 
   var DARK_PALETTE = [
     [244, 241, 234],  /* ivory */
@@ -91,6 +97,9 @@
 
     stars = [];
     for (var i = 0; i < count; i++) {
+      var depth = 0.25 + Math.random() * 0.75;
+      var angle = Math.random() * Math.PI * 2;
+      var speed = (DRIFT_MIN + Math.random() * (DRIFT_MAX - DRIFT_MIN)) * depth;
       stars.push({
         x: Math.random(),                 /* fractions of the viewport */
         y: Math.random(),
@@ -98,7 +107,11 @@
         baseAlpha: 0.25 + Math.random() * 0.55,
         twinkleSpeed: 0.4 + Math.random() * 1.4,  /* rad/s */
         twinklePhase: Math.random() * Math.PI * 2,
-        depth: 0.25 + Math.random() * 0.75,       /* parallax weight */
+        depth: depth,                            /* parallax weight */
+        vx: Math.cos(angle) * speed,             /* px/s autonomous drift */
+        vy: Math.sin(angle) * speed,
+        wobbleSpeed: WOBBLE_MIN + Math.random() * (WOBBLE_MAX - WOBBLE_MIN),
+        wobblePhase: Math.random() * Math.PI * 2,
         color: DARK_PALETTE[Math.floor(Math.random() * DARK_PALETTE.length)]
       });
     }
@@ -148,9 +161,23 @@
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
 
-      /* Base position + gentle parallax from the pointer and scroll */
+      /* Autonomous slow drift: stars float gently on their own, even with
+         no pointer or scroll. Fractional position advances by px/s velocity
+         and wraps just past the edges. */
+      if (!still && width > 0 && height > 0) {
+        s.x += (s.vx * dt) / width;
+        s.y += (s.vy * dt) / height;
+        if (s.x < -0.03) s.x += 1.06; else if (s.x > 1.03) s.x -= 1.06;
+        if (s.y < -0.03) s.y += 1.06; else if (s.y > 1.03) s.y -= 1.06;
+      }
+
+      /* Base position + gentle sway + parallax from the pointer and scroll */
       var px = s.x * width;
       var py = s.y * height;
+      if (!still) {
+        px += Math.sin(t * s.wobbleSpeed + s.wobblePhase) * WOBBLE_AMP * s.depth;
+        py += Math.cos(t * s.wobbleSpeed * 0.8 + s.wobblePhase) * WOBBLE_AMP * 0.7 * s.depth;
+      }
       if (pointer.active) {
         px += ((pointer.x - cx) / cx) * PARALLAX * s.depth;
         py += ((pointer.y - cy) / cy) * PARALLAX * s.depth;
