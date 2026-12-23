@@ -382,6 +382,10 @@ html[data-theme="light"] .skip-link {
   color: #F4F1EA;
 }
 
+.theme-toggle svg {
+  display: block;
+}
+
 html[data-theme="dark"] .theme-icon-light {
   display: none;
 }
@@ -1715,6 +1719,12 @@ details[open] .edu-toggle-icon::after {
 
   .germany-step-card:last-child {
     grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-sub {
+    display: none;
   }
 }
 
