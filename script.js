@@ -56,6 +56,20 @@
         navLinks.classList.remove('open');
       });
     });
+
+    // Close the mobile menu if the viewport widens to the desktop layout
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
+    const closeOnDesktop = (event) => {
+      if (event.matches) {
+        mobileNavToggle.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('open');
+      }
+    };
+    if (desktopQuery.addEventListener) {
+      desktopQuery.addEventListener('change', closeOnDesktop);
+    } else if (desktopQuery.addListener) {
+      desktopQuery.addListener(closeOnDesktop);
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -193,45 +207,10 @@
   }
 
   /* --------------------------------------------------------------------------
-     7. ALLOWED NUMBERS COUNTER ANIMATION
+     7. KEY CAREER FACTS NUMBERS
+     Rendered as final values in the markup (no count-up animation, so the
+     figures never read as a different number mid-scroll).
      -------------------------------------------------------------------------- */
-  const counters = document.querySelectorAll('.fact-counter');
-  const animateCounter = (el) => {
-    const target = parseInt(el.getAttribute('data-target'), 10);
-    if (isNaN(target) || prefersReducedMotion) {
-      el.textContent = String(target);
-      return;
-    }
-
-    const duration = 700;
-    const startTime = performance.now();
-
-    const tick = (now) => {
-      const progress = Math.min(1, (now - startTime) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = String(Math.round(target * eased));
-      if (progress < 1) {
-        requestAnimationFrame(tick);
-      } else {
-        el.textContent = String(target);
-      }
-    };
-
-    requestAnimationFrame(tick);
-  };
-
-  if ('IntersectionObserver' in window) {
-    const counterObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.4 });
-
-    counters.forEach((c) => counterObserver.observe(c));
-  }
 
   /* --------------------------------------------------------------------------
      8. AI QUALITY & EVALUATION FILTERABLE CARDS
